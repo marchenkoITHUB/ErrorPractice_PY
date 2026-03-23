@@ -1,0 +1,40 @@
+msgs = {
+    'input': 'Введите ваш файл: ',
+    'result': 'Сумма чисел: {}',
+    'nofile': 'Файл не найден!',
+    'empty': 'В файле нету ни 1 числа'
+}
+
+def proceed(urFile: str) -> list[float]:
+  nums = []
+
+  with open(urFile, 'r', encoding='utf-8') as f:
+    for i in f:
+      current = i.split()
+      for lett in current:
+        try:
+          cleanedCurrent = lett.strip('.,!?;:')
+          num = float(cleanedCurrent)
+          nums.append(num)
+        except ValueError:
+          continue
+  return nums
+
+def showMessage(msg: str) -> None:
+    print(msg)
+
+
+fileName = input(msgs['input'])
+
+
+try:
+  ourResult = proceed(fileName)
+
+  if ourResult:
+    total = sum(ourResult)
+    showMessage(msgs['result'].format(total))
+  else:
+    showMessage(msgs['empty'])
+
+except FileNotFoundError:
+  showMessage(msgs['nofile'])
